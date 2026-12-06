@@ -1,0 +1,14 @@
+```mermaid
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    server-->>browser: Status Code: 201 and {"message":"note created"}
+    deactivate server
+
+    Note right of browser: The POST request to the address new_note_spa contains the new note as JSON data containing both the content of the note (content) and the timestamp (date)
+
+    Note right of browser: The browser executes the JavaScript file that updates the HTML and displays the new data
+```
